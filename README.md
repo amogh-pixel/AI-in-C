@@ -5,3 +5,9 @@ But as you know C doesn't have the luxury of built in functions,
 and we have make everything ourselves.
 Here I will upload every AI code I make, no matter how basic they're.
 Also upload code of AI functions you can install and use!
+
+#Instructions to use the "myFunctions" files
+1) Install the files in the same folder you want to make your AI code
+2) Make sure you import them to your project as "#include<"myFunctions.h">"
+
+Leave any feedbacks if you have!
