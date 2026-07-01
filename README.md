@@ -10,4 +10,19 @@ Also upload code of AI functions you can install and use!
 1) Install the files in the same folder you want to make your AI code
 2) Make sure you import them to your project as "#include<"myFunctions.h">"
 
+Current Features
+
+✓ Dense layer
+✓ Sigmoid
+✓ Swish
+✓ Random initialization
+
+Upcoming
+
+• Softmax
+• Backpropagation
+• Cross entropy
+• Transformer blocks
+• Tokenizer
+
 Leave any feedbacks if you have!
