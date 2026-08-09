@@ -17,12 +17,11 @@ Current Features
 ✓ Sigmoid
 ✓ Swish
 ✓ Random initialization
+-Training loops
+• Backpropagation
 
 Upcoming
 
-• Softmax
-• Backpropagation
-• Cross entropy
 • Transformer blocks
 • Tokenizer
 
