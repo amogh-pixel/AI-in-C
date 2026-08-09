@@ -45,6 +45,38 @@ void ZerosVector(Vector* v){
     }
 }
 
+Vector VectorSubtraction(Vector* v1, Vector* v2){
+    Vector result;
+    if (v1->len!=v2->len){
+        printf("Shape Error: Vectors shape mismatch! they must be of same length!");
+        result.data = NULL;
+        result.len =0;
+        return result;
+    }
+    result.len = v1->len;
+    result.data = malloc(result.len*sizeof(float));
+    for(int i = 0; i<v1->len;i++){
+        result.data[i] = v1->data[i]-v2->data[i];
+    }
+    return result;
+}
+
+Vector VectorMultiply(Vector* v1,Vector* v2){
+    Vector result;
+    if(v1->len!=v2->len){
+        printf("ShapeError : They must be of same length!");
+        result.data = NULL;
+        result.len =0;
+        return result;
+    }
+    result.len = v1->len;
+    result.data = malloc(result.len*sizeof(float));
+    for(int i = 0; i<v1->len;i++){
+        result.data[i] = v1->data[i]*v2->data[i];
+    }
+    return result;
+}
+
 
 //  Matrix related functions
 void MatrixPrint(Matrix* m){
@@ -72,6 +104,41 @@ void RandomMatrix(Matrix* m){
             m->data[index] = Randomizer();
         }
     }
+}
+Matrix OuterProduct(Vector* v1,Vector*v2){
+    Matrix result;
+    result.rows = v1->len;
+    result.cols = v2->len;
+    result.data = malloc(result.rows*result.cols*sizeof(float));
+    for(int i = 0;i<result.rows;i++){
+        for (int j = 0; j < result.cols; j++)
+        {
+            int index = i*result.cols+j;
+            result.data[index] = v1->data[i]*v2->data[j];
+        }
+        
+    }
+    return result;
+}
+
+//Vector-Matrix hybrid functions
+Vector Vector_Matrix_multiply(Vector* v,Matrix* m){
+    Vector error;
+    if(v->len!=m->rows){
+        printf("ShapeError: make sure the number of rows in matrix is equal to length of the vector!");
+        error.data = NULL;
+        error.len =0;
+        return error;
+    }
+    error.len = m->cols;
+    error.data = calloc(error.len,sizeof(float));
+    for(int i = 0; i<m->cols;i++){
+        for(int j =0;j<m->rows;j++){
+            int index = j*m->cols+i;
+            error.data[i] += v->data[j]*m->data[index];
+        }
+    }
+    return error;
 }
 
 //Main AI functions
@@ -128,4 +195,30 @@ void SwishDerivative(Vector* v){
         float z = y+(x*y*(1-y));
         v->data[i] = z;
     }
+}
+//layer making function to cut short our work
+Layer  layer(Vector* input, int num_neurons){
+    int input_len = input->len;
+    int c = input_len*num_neurons;
+    float* weight = (float*)malloc(c*sizeof(float));
+    float* bias = (float*)calloc(num_neurons,sizeof(float));
+
+    Matrix weights = {.data = weight, .cols = input_len, .rows = num_neurons};
+    Vector biases = {.data = bias,.len = num_neurons};
+    Vector outputs;
+    outputs.len = num_neurons;
+    outputs.data = (float*)malloc(num_neurons*sizeof(float));
+
+    RandomMatrix(&weights);
+    ZerosVector(&biases);
+
+    Neuron(&weights,input,&biases,&outputs);
+    Swish(&outputs);
+    
+    Layer l;
+    l.input = *input;
+    l.weight = weights;
+    l.bias = biases;
+    l.output = outputs;
+    return l;
 }
